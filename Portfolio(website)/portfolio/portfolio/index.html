@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✏️ Change the title to your name -->
+  <title>Portfolio — SmitCreates</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Your stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+<!-- ════════════════════════
+     NAVBAR
+     ✏️ Change "Your" and "Name" to your actual name
+════════════════════════ -->
+<nav>
+  <a class="logo" href="#">Smit<span>Creates</span></a>
+  <button class="burger" id="burgerBtn" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+
+<!-- ════════════════════════
+     BURGER MENU
+     ✏️ Add or remove categories as needed
+     ✏️ Each link calls filterAndClose('category')
+        Categories: 'video' | '2d' | 'photo' | '3d'
+════════════════════════ -->
+<div class="menu-overlay" id="menuOverlay">
+
+  <div class="menu-category" id="cat2d">
+    <div class="menu-category-header" onclick="toggleCat('cat2d')">
+      2D Design
+      <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M5 2l5 5-5 5"/>
+      </svg>
+    </div>
+    <div class="menu-sub">
+      <a href="#" onclick="filterAndClose('2d')">Visiting Cards</a>
+      <a href="#" onclick="filterAndClose('2d')">E-Invitations</a>
+      <a href="#" onclick="filterAndClose('2d')">Banners</a>
+      <a href="#" onclick="filterAndClose('2d')">Poster Designs</a>
+    </div>
+  </div>
+
+  <div class="menu-category" id="catvid">
+    <div class="menu-category-header" onclick="toggleCat('catvid')">
+      Videos
+      <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M5 2l5 5-5 5"/>
+      </svg>
+    </div>
+    <div class="menu-sub">
+      <a href="#" onclick="filterAndClose('video')">Edits &amp; Clips</a>
+      <a href="#" onclick="filterAndClose('video')">Motion Graphics</a>
+      <a href="#" onclick="filterAndClose('video')">Reels</a>
+    </div>
+  </div>
+
+  <div class="menu-category" id="cat3d">
+    <div class="menu-category-header" onclick="toggleCat('cat3d')">
+      3D / Blender
+      <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M5 2l5 5-5 5"/>
+      </svg>
+    </div>
+    <div class="menu-sub">
+      <a href="#" onclick="filterAndClose('3d')">Models</a>
+      <a href="#" onclick="filterAndClose('3d')">Renders</a>
+      <a href="#" onclick="filterAndClose('3d')">Animations</a>
+    </div>
+  </div>
+
+  <div class="menu-category" id="catphoto">
+    <div class="menu-category-header" onclick="toggleCat('catphoto')">
+      Photo Editing
+      <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M5 2l5 5-5 5"/>
+      </svg>
+    </div>
+    <div class="menu-sub">
+      <a href="#" onclick="filterAndClose('photo')">Retouching</a>
+      <a href="#" onclick="filterAndClose('photo')">Compositing</a>
+      <a href="#" onclick="filterAndClose('photo')">Colour Grading</a>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ════════════════════════
+     HERO SECTION
+     ✏️ Change the heading and tagline
+════════════════════════ -->
+<section class="hero">
+  <p class="hero-label">Creative Portfolio</p>
+  <h1>Crafting visuals<br>that <em>speak</em> for<br>themselves.</h1>
+  <p>Video editing, 2D design, photo retouching, and 3D work — all in one place.</p>
+</section>
+
+
+<!-- ════════════════════════
+     FILTER BAR
+     ✏️ Add a button if you add a new category
+════════════════════════ -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterCards('all', this)">All work</button>
+  <button class="filter-btn" onclick="filterCards('video', this)">Videos</button>
+  <button class="filter-btn" onclick="filterCards('2d', this)">2D Design</button>
+  <button class="filter-btn" onclick="filterCards('photo', this)">Photo Edits</button>
+  <button class="filter-btn" onclick="filterCards('3d', this)">3D / Blender</button>
+</div>
+
+
+<!-- ════════════════════════
+     WORK GRID
+     ✏️ HOW TO ADD A NEW CARD:
+        1. Copy one of the card blocks below
+        2. Change data-cat to: video | 2d | photo | 3d
+        3. Replace the placeholder div with your actual file:
+             IMAGE → <img src="images/filename.jpg" alt="Description">
+             VIDEO → <video src="videos/filename.mp4" muted loop preload="metadata"></video>
+        4. Update the title and description text
+        5. In onclick, update the src path to match your file
+════════════════════════ -->
+<div class="grid" id="workGrid">
+
+  <!-- — VIDEO CARD 1 (Gym Motivation) — -->
+
+<div class="card" data-cat="video" onclick="openLightbox('video', 'https://res.cloudinary.com/dgj89ci64/video/upload/v1782542865/Show_Up_ekubeo.mp4')">
+  <div class="card-media video-card">
+    <video src="https://res.cloudinary.com/dgj89ci64/video/upload/v1782542865/Show_Up_ekubeo.mp4" muted loop preload="metadata" playsinline style="pointer-events:none;"></video>
+    <div class="play-icon"></div>
+    <span class="card-tag">Video</span>
+  </div>
+  <div class="card-body">
+    <p class="card-title">Gym Motivation</p>
+    <p class="card-desc">High energy gym motivation edit.</p>
+  </div>
+</div>
+
+
+<!-- ── VIDEO CARD 2 ( 3D Parallax) ── -->
+<div class="card" data-cat="video" onclick="openLightbox('video', 'https://res.cloudinary.com/dgj89ci64/video/upload/v1782540188/upload_paralax_z5zqoo.mp4')">
+  <div class="card-media video-card">
+    <video src="https://res.cloudinary.com/dgj89ci64/video/upload/v1782540188/upload_paralax_z5zqoo.mp4" muted loop preload="metadata" playsinline style="pointer-events:none;"></video>
+    <div class="play-icon"></div>
+    <span class="card-tag">Video</span>
+  </div>
+  <div class="card-body">
+    <p class="card-title">3D Parallax</p>
+   <p class="card-desc">Motivational narrative on courage, self-expression, and showing up for yourself.</p>
+  </div>
+</div>
+
+<!-- ── VIDEO CARD 3(dwarka nagri)── -->
+<div class="card" data-cat="video" onclick="openLightbox('video', 'https://res.cloudinary.com/dgj89ci64/video/upload/v1782540215/dwarka_nagri_hmdpyc.mp4')">
+  <div class="card-media video-card">
+    <video src="https://res.cloudinary.com/dgj89ci64/video/upload/v1782540215/dwarka_nagri_hmdpyc.mp4" muted loop preload="metadata" playsinline style="pointer-events:none;"></video>
+    <div class="play-icon"></div>
+    <span class="card-tag">Video</span>
+  </div>
+  <div class="card-body">
+    <p class="card-title">The Remains of DWARKA NAGRI</p>
+   <p class="card-desc">Documentary-style video exploring the Remains of Dwarka Nagri.</p>
+  </div>
+</div>
+
+<!-- ── VIDEO CARD 4 (snow winter) ── -->
+<div class="card" data-cat="video" onclick="openLightbox('video', 'https://res.cloudinary.com/dgj89ci64/video/upload/v1782542546/Final_Snow_h5588u.mp4')">
+  <div class="card-media video-card">
+    <video src="https://res.cloudinary.com/dgj89ci64/video/upload/v1782542546/Final_Snow_h5588u.mp4" muted loop preload="metadata" playsinline style="pointer-events:none;"></video>
+    <div class="play-icon"></div>
+    <span class="card-tag">Video</span>
+  </div>
+  <div class="card-body">
+    <p class="card-title">Blender Animation</p>
+   <p class="card-desc">A short animation created in Blender.</p>
+  </div>
+</div>
+
+<!-- ── VIDEO CARD 5 (Nike CGI)── -->
+<div class="card" data-cat="video" onclick="openLightbox('video', 'https://res.cloudinary.com/dgj89ci64/video/upload/v1782540146/nike_CGi_snx9rm.mp4')">
+  <div class="card-media video-card">
+    <video src="https://res.cloudinary.com/dgj89ci64/video/upload/v1782540146/nike_CGi_snx9rm.mp4" muted loop preload="metadata" playsinline style="pointer-events:none;"></video>
+    <div class="play-icon"></div>
+    <span class="card-tag">Video</span>
+  </div>
+  <div class="card-body">
+    <p class="card-title">CGI Promotion</p>
+   <p class="card-desc">A dynamic CGI animation for a Nike product launch.</p>
+  </div>
+</div>
+
+<!-- ── VIDEO CARD 6 (Can CGI)── -->
+<div class="card" data-cat="video" onclick="openLightbox('video', 'https://res.cloudinary.com/dgj89ci64/video/upload/v1782540146/can_2_z47awl.mp4')">
+  <div class="card-media video-card">
+    <video src="https://res.cloudinary.com/dgj89ci64/video/upload/v1782540146/can_2_z47awl.mp4" muted loop preload="metadata" playsinline style="pointer-events:none;"></video>
+    <div class="play-icon"></div>
+    <span class="card-tag">Video</span>
+  </div>
+  <div class="card-body">
+    <p class="card-title">CGI Promotion</p>
+   <p class="card-desc">A dynamic CGI animation for a Nike product launch.</p>
+  </div>
+</div>
+
+
+  <!-- ── 2D DESIGN CARD ── -->
+  <div class="card" data-cat="2d" onclick="openLightbox('image', 'images/visiting-card.jpg')">
+    <div class="card-media">
+      <!-- ✏️ Replace this div with: <img src="images/visiting-card.jpg" alt="Visiting Card"> -->
+      <div style="width:100%;height:100%;background:#f5f0e8;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:#b0a898;">Add your image here</span>
+      </div>
+      <span class="card-tag">2D Design</span>
+    </div>
+    <div class="card-body">
+      <p class="card-title">Visiting Card Design</p>            <!-- ✏️ your title -->
+      <p class="card-desc">Minimal two-tone business card with custom typography.</p>  <!-- ✏️ your description -->
+    </div>
+  </div>
+
+
+  <!-- ── PHOTO EDIT CARD ── -->
+  <div class="card" data-cat="photo" onclick="openLightbox('image', 'images/portrait.jpg')">
+    <div class="card-media">
+      <!-- ✏️ Replace this div with: <img src="images/portrait.jpg" alt="Portrait Retouch"> -->
+      <div style="width:100%;height:100%;background:#e8e4dc;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:#b0a898;">Add your image here</span>
+      </div>
+      <span class="card-tag">Photo Edit</span>
+    </div>
+    <div class="card-body">
+      <p class="card-title">Portrait Retouch</p>               <!-- ✏️ your title -->
+      <p class="card-desc">Skin retouching, tone correction, and background composite.</p>
+    </div>
+  </div>
+
+
+  <!-- ── E-INVITATION CARD ── -->
+  <div class="card" data-cat="2d" onclick="openLightbox('image', 'images/einvite.jpg')">
+    <div class="card-media">
+      <!-- ✏️ Replace this div with: <img src="images/einvite.jpg" alt="E-Invitation"> -->
+      <div style="width:100%;height:100%;background:#fdf6ec;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:#c8b898;">Add your image here</span>
+      </div>
+      <span class="card-tag">2D Design</span>
+    </div>
+    <div class="card-body">
+      <p class="card-title">Wedding E-Invitation</p>           <!-- ✏️ your title -->
+      <p class="card-desc">Elegant digital invite with custom motifs and typography.</p>
+    </div>
+  </div>
+
+
+
+<!------------><!-- ── Poster Designs ── -->
+  <div class="card" data-cat="2d" onclick="openLightbox('image', 'images/movie-poster-venom.jpg')">
+    <div class="card-media">
+      <img src="images/movie-poster-venom.jpg" alt="Movie Poster">
+      <span class="card-tag">2D Design</span>
+    </div>
+    <div class="card-body">
+      <p class="card-title">Movie Poster</p>           <!-- ✏️ your title -->
+      <p class="card-desc">Elegant digital movie poster with custom motifs and typography.</p>
+    </div>
+  </div>
+
+
+
+
+  <!-- ── 3D / BLENDER CARD ── -->
+  <div class="card" data-cat="3d" onclick="openLightbox('image', 'images/blender-render.jpg')">
+    <div class="card-media" style="background:#1e1e22;">
+      <!-- ✏️ Replace this div with: <img src="images/blender-render.jpg" alt="Blender Render"> -->
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.2);">Add your render here</span>
+      </div>
+      <span class="card-tag dark">3D</span>
+    </div>
+    <div class="card-body">
+      <p class="card-title">Blender Render — Abstract</p>      <!-- ✏️ your title -->
+      <p class="card-desc">Procedural geometry with HDRI lighting and depth of field.</p>
+    </div>
+  </div>
+
+
+  <!-- ── BANNER CARD ── -->
+  <div class="card" data-cat="2d" onclick="openLightbox('image', 'images/banner.jpg')">
+    <div class="card-media">
+      <!-- ✏️ Replace this div with: <img src="images/banner.jpg" alt="Event Banner"> -->
+      <div style="width:100%;height:100%;background:#f0ede6;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:#b0a898;">Add your image here</span>
+      </div>
+      <span class="card-tag">2D Design</span>
+    </div>
+    <div class="card-body">
+      <p class="card-title">Event Banner</p>                   <!-- ✏️ your title -->
+      <p class="card-desc">Large-format banner layout for social and print.</p>
+    </div>
+  </div>
+
+
+  <!-- ════ COPY ANY CARD ABOVE TO ADD MORE WORK ════ -->
+
+
+</div><!-- end .grid -->
+
+
+<!-- ════════════════════════
+     ABOUT SECTION
+     ✏️ Change your name and bio
+════════════════════════ -->
+<section class="about-section">
+  <div>
+    <p class="about-label">About</p>
+  </div>
+  <div class="about-content">
+    <h2>Hey, I'm [Smit Limbachiya] — a creative based in India.</h2>  <!-- ✏️ your name & location -->
+    <p>I work across video editing, 2D graphic design, photo retouching, and 3D modelling. I love turning ideas into clean, intentional visuals that leave an impression.</p>  <!-- ✏️ your bio -->
+    <p>Whether it's a snappy reel, a polished visiting card, or a Blender render — I bring the same care and detail to every project.</p>  <!-- ✏️ your bio continued -->
+    <div class="social-row">
+      <!-- ✏️ Replace # with your actual profile URLs -->
+      <a class="social-btn" href="https://instagram.com/yourhandle" target="_blank">Instagram</a>
+      <a class="social-btn" href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+      <a class="social-btn" href="https://behance.net/yourprofile" target="_blank">Behance</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════
+     CONTACT SECTION
+     ✏️ Change the intro text if needed
+     ✏️ To make the form actually send emails:
+        → Sign up free at formspree.io
+        → Replace onsubmit="handleSubmit(event)" with
+          action="https://formspree.io/f/yourID" method="POST"
+          and remove the onsubmit attribute
+════════════════════════ -->
+<section class="contact-section">
+  <div class="contact-left">
+    <h2>Let's work<br><em>together.</em></h2>
+    <p>Have a project in mind? Drop a message and I'll get back to you within 24 hours.</p>  <!-- ✏️ -->
+  </div>
+  <form class="contact-form" onsubmit="handleSubmit(event)">
+    <div class="form-field">
+      <label>Your name</label>
+      <input type="text" placeholder="Ravi Shah" required />   <!-- ✏️ change placeholder -->
+    </div>
+    <div class="form-field">
+      <label>Email</label>
+      <input type="email" placeholder="ravi@example.com" required />  <!-- ✏️ change placeholder -->
+    </div>
+    <div class="form-field">
+      <label>Message</label>
+      <textarea rows="4" placeholder="Tell me about your project..."></textarea>
+    </div>
+    <button class="submit-btn" type="submit">Send message</button>
+  </form>
+</section>
+
+
+<!-- ════════════════════════
+     FOOTER
+     ✏️ Change your name
+════════════════════════ -->
+<footer>
+  <p>© 2026 [SmitCreates]. All rights reserved.</p>   <!-- ✏️ your name -->
+  <p>Made with care.</p>
+</footer>
+
+
+<!-- ════════════════════════
+     LIGHTBOX (do not edit)
+════════════════════════ -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div id="lightboxContent"></div>
+  </div>
+</div>
+
+
+<!-- Your JavaScript — always last before </body> -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
